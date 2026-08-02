@@ -16,10 +16,22 @@ const Message = ({message}) => {
                     <img alt="Tailwind CSS chat bubble component" src={message?.senderId === authUser?._id ? authUser?.profilePhoto  : selectedUser?.profilePhoto } />
                 </div>
             </div>
-            <div className="chat-header">
-                <time className="text-xs opacity-50 text-white">12:45</time>
-            </div>
-            <div className={`chat-bubble ${message?.senderId !== authUser?._id ? 'bg-gray-200 text-black' : ''} `}>{message?.message}</div>
+            <div
+    className={`chat-bubble ${
+        message?.senderId !== authUser?._id
+            ? "bg-gray-200 text-black"
+            : ""
+    }`}
+>
+    <p>{message?.message}</p>
+
+    <p className="text-[10px] opacity-70 text-right mt-1">
+        {new Date(message.createdAt).toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+        })}
+    </p>
+</div>
         </div>
     )
 }

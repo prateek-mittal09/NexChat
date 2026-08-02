@@ -11,7 +11,7 @@ import { BASE_URL } from '..';
  
 const Sidebar = () => {
     const [search, setSearch] = useState("");
-    const {otherUsers} = useSelector(store=>store.user);
+    const {otherUsers, authUser} = useSelector((store)=>store.user);
     const dispatch = useDispatch();
 
     const navigate = useNavigate();
@@ -53,10 +53,29 @@ const Sidebar = () => {
             </form>
             <div className="divider px-3"></div> 
             <OtherUsers/> 
-            <div className='mt-2'>
-                <button onClick={logoutHandler} className='btn btn-sm'>Logout</button>
-                
+            <div className="mt-auto pt-4 border-t border-slate-600">
+    <div className="flex items-center gap-3 mb-3">
+        <div className="avatar">
+            <div className="w-10 rounded-full">
+                <img src={authUser?.profilePhoto} alt="profile" />
             </div>
+        </div>
+
+        <div>
+            <h2 className="font-semibold text-white">
+                {authUser?.username}
+            </h2>
+            
+        </div>
+    </div>
+
+    <button
+        onClick={logoutHandler}
+        className="btn btn-sm w-full"
+    >
+        Logout
+    </button>
+</div>
         </div>
     )
 }
