@@ -11,7 +11,7 @@ const useGetRealTimeMessage = () => {
         if (!socket) return;
 
         const handleNewMessage = (newMessage) => {
-            dispatch(setMessages([...messages, newMessage]));
+            dispatch(setMessages([...(messages || []), newMessage]));
         };
 
         socket.on("newMessage", handleNewMessage);
