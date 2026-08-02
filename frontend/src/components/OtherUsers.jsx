@@ -7,7 +7,7 @@ const OtherUsers = () => {
     useGetOtherUsers();
 
     const { otherUsers } = useSelector((store) => store.user);
-
+console.log("Other Users:", otherUsers);
     if (!otherUsers || otherUsers.length === 0) {
         return (
             <div className="flex h-full items-center justify-center text-gray-400 text-sm">
