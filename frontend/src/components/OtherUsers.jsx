@@ -10,14 +10,14 @@ const OtherUsers = () => {
 
     if (!otherUsers || otherUsers.length === 0) {
         return (
-            <div className="flex items-center justify-center h-full text-gray-400 text-sm">
+            <div className="flex h-full items-center justify-center text-gray-400 text-sm">
                 No users found
             </div>
         );
     }
 
     return (
-        <div className="flex-1 overflow-y-auto pr-1">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden">
             {otherUsers.map((user) => (
                 <OtherUser key={user._id} user={user} />
             ))}

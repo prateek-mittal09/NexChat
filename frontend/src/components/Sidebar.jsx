@@ -48,37 +48,38 @@ const Sidebar = () => {
     };
 
     return (
-        <div className='w-full md:w-[320px] h-full border-r border-slate-500 p-3 md:p-4 flex flex-col bg-[#1f2937]'>
+        <div className="w-full h-full md:w-[300px] border-r border-slate-500 p-3 md:p-4 flex flex-col">
 
             <form
                 onSubmit={searchSubmitHandler}
-                className='flex items-center gap-2'
+                className="flex items-center gap-2"
             >
                 <input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className='input input-bordered rounded-md flex-1'
+                    className="input input-bordered rounded-md flex-1"
                     type="text"
-                    placeholder='Search...'
+                    placeholder="Search..."
                 />
 
                 <button
-                    type='submit'
-                    className='btn bg-zinc-700 text-white px-3'
+                    type="submit"
+                    className="btn bg-zinc-700 text-white px-3"
                 >
-                    <BiSearchAlt2 className='w-5 h-5' />
+                    <BiSearchAlt2 className="w-5 h-5" />
                 </button>
             </form>
 
-            <div className="divider my-3"></div>
+            <div className="divider my-2"></div>
 
-            <div className='flex-1 overflow-y-auto'>
+            <div className="flex-1 overflow-y-auto">
                 <OtherUsers />
             </div>
 
-            <div className="mt-3 pt-3 border-t border-slate-600">
+            <div className="mt-2 pt-3 border-t border-slate-600">
 
                 <div className="flex items-center gap-3 mb-3">
+
                     <div className="avatar">
                         <div className="w-10 rounded-full">
                             <img
@@ -88,11 +89,12 @@ const Sidebar = () => {
                         </div>
                     </div>
 
-                    <div className='overflow-hidden'>
+                    <div className="flex-1 overflow-hidden">
                         <h2 className="font-semibold text-white truncate">
                             {authUser?.username}
                         </h2>
                     </div>
+
                 </div>
 
                 <button
@@ -103,6 +105,7 @@ const Sidebar = () => {
                 </button>
 
             </div>
+
         </div>
     );
 };

@@ -53,12 +53,12 @@ const Signup = () => {
     };
 
     return (
-        <div className="w-full min-h-screen flex items-center justify-center px-4 py-6">
+        <div className="w-full min-h-screen flex items-center justify-center px-4 py-4">
 
-            <div className="w-full max-w-md p-6 md:p-8 rounded-xl shadow-xl bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border border-gray-100">
+            <div className="w-full max-w-md p-6 rounded-lg shadow-md bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border border-gray-100">
 
-                <h1 className="text-3xl md:text-4xl font-bold text-center text-white mb-6">
-                    Create Account
+                <h1 className="text-3xl font-bold text-center text-white mb-6">
+                    Signup
                 </h1>
 
                 <form onSubmit={onSubmitHandler}>
@@ -73,12 +73,9 @@ const Signup = () => {
                         <input
                             value={user.fullName}
                             onChange={(e) =>
-                                setUser({
-                                    ...user,
-                                    fullName: e.target.value,
-                                })
+                                setUser({ ...user, fullName: e.target.value })
                             }
-                            className="input input-bordered w-full h-11"
+                            className="input input-bordered w-full h-10"
                             type="text"
                             placeholder="Full Name"
                         />
@@ -94,12 +91,9 @@ const Signup = () => {
                         <input
                             value={user.username}
                             onChange={(e) =>
-                                setUser({
-                                    ...user,
-                                    username: e.target.value,
-                                })
+                                setUser({ ...user, username: e.target.value })
                             }
-                            className="input input-bordered w-full h-11"
+                            className="input input-bordered w-full h-10"
                             type="text"
                             placeholder="Username"
                         />
@@ -115,12 +109,9 @@ const Signup = () => {
                         <input
                             value={user.password}
                             onChange={(e) =>
-                                setUser({
-                                    ...user,
-                                    password: e.target.value,
-                                })
+                                setUser({ ...user, password: e.target.value })
                             }
-                            className="input input-bordered w-full h-11"
+                            className="input input-bordered w-full h-10"
                             type="password"
                             placeholder="Password"
                         />
@@ -141,13 +132,13 @@ const Signup = () => {
                                     confirmPassword: e.target.value,
                                 })
                             }
-                            className="input input-bordered w-full h-11"
+                            className="input input-bordered w-full h-10"
                             type="password"
                             placeholder="Confirm Password"
                         />
                     </div>
 
-                    <div className="flex gap-6 my-5">
+                    <div className="flex gap-6 my-4">
 
                         <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -156,9 +147,7 @@ const Signup = () => {
                                 onChange={() => handleCheckbox("male")}
                                 className="checkbox checkbox-sm"
                             />
-                            <span className="text-white">
-                                Male
-                            </span>
+                            <span className="text-white">Male</span>
                         </label>
 
                         <label className="flex items-center gap-2 cursor-pointer">
@@ -168,14 +157,12 @@ const Signup = () => {
                                 onChange={() => handleCheckbox("female")}
                                 className="checkbox checkbox-sm"
                             />
-                            <span className="text-white">
-                                Female
-                            </span>
+                            <span className="text-white">Female</span>
                         </label>
 
                     </div>
 
-                    <p className="text-center text-sm text-gray-300 my-4">
+                    <p className="text-center text-sm my-4 text-gray-300">
                         Already have an account?{" "}
                         <Link
                             to="/login"
@@ -187,7 +174,7 @@ const Signup = () => {
 
                     <button
                         type="submit"
-                        className="btn btn-primary w-full h-11"
+                        className="btn btn-block btn-sm border border-slate-700"
                     >
                         Signup
                     </button>

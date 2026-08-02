@@ -44,11 +44,11 @@ const Login = () => {
     };
 
     return (
-        <div className="w-full min-h-screen flex items-center justify-center px-4">
+        <div className="w-full min-h-screen flex items-center justify-center px-4 py-4">
 
-            <div className="w-full max-w-md p-6 md:p-8 rounded-xl shadow-xl bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border border-gray-100">
+            <div className="w-full max-w-md p-6 md:p-6 rounded-lg shadow-md bg-gray-400 bg-clip-padding backdrop-filter backdrop-blur-md bg-opacity-10 border border-gray-100">
 
-                <h1 className="text-3xl md:text-4xl font-bold text-center text-white mb-6">
+                <h1 className="text-3xl font-bold text-center text-white mb-6">
                     Login
                 </h1>
 
@@ -69,13 +69,13 @@ const Login = () => {
                                     username: e.target.value,
                                 })
                             }
-                            className="input input-bordered w-full h-11"
+                            className="input input-bordered w-full h-10"
                             type="text"
                             placeholder="Username"
                         />
                     </div>
 
-                    <div className="mb-2">
+                    <div className="mb-4">
                         <label className="label">
                             <span className="label-text text-white">
                                 Password
@@ -90,25 +90,25 @@ const Login = () => {
                                     password: e.target.value,
                                 })
                             }
-                            className="input input-bordered w-full h-11"
+                            className="input input-bordered w-full h-10"
                             type="password"
                             placeholder="Password"
                         />
                     </div>
 
-                    <p className="text-center text-sm text-gray-300 my-4">
+                    <p className="text-center text-sm my-4 text-gray-300">
                         Don't have an account?{" "}
                         <Link
                             to="/signup"
                             className="text-blue-400 hover:underline"
                         >
-                            Sign Up
+                            Signup
                         </Link>
                     </p>
 
                     <button
                         type="submit"
-                        className="btn btn-primary w-full h-11"
+                        className="btn btn-block btn-sm border border-slate-700"
                     >
                         Login
                     </button>

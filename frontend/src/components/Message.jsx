@@ -32,9 +32,9 @@ const Message = ({ message }) => {
             </div>
 
             <div
-                className={`chat-bubble max-w-[80%] md:max-w-md break-words ${
+                className={`chat-bubble break-words max-w-[75%] md:max-w-md ${
                     isSender
-                        ? "bg-blue-600 text-white"
+                        ? ""
                         : "bg-gray-200 text-black"
                 }`}
             >

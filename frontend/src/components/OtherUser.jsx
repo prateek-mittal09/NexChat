@@ -4,7 +4,6 @@ import { setSelectedUser } from '../redux/userSlice';
 
 const OtherUser = ({ user }) => {
     const dispatch = useDispatch();
-
     const { selectedUser, onlineUsers } = useSelector(store => store.user);
 
     const isOnline = onlineUsers?.includes(user._id);
@@ -19,7 +18,7 @@ const OtherUser = ({ user }) => {
                 onClick={() => selectedUserHandler(user)}
                 className={`
                     flex items-center gap-3
-                    p-3
+                    p-2 md:p-3
                     rounded-lg
                     cursor-pointer
                     transition-all
@@ -32,7 +31,7 @@ const OtherUser = ({ user }) => {
                 `}
             >
                 <div className={`avatar ${isOnline ? "online" : ""}`}>
-                    <div className="w-12 md:w-14 rounded-full">
+                    <div className="w-10 md:w-12 rounded-full">
                         <img
                             src={user?.profilePhoto}
                             alt="user-profile"
@@ -41,7 +40,7 @@ const OtherUser = ({ user }) => {
                 </div>
 
                 <div className="flex flex-col flex-1 overflow-hidden">
-                    <p className="font-medium truncate">
+                    <p className="font-medium truncate text-sm md:text-base">
                         {user?.fullName}
                     </p>
 

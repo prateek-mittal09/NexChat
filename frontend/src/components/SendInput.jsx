@@ -69,14 +69,14 @@ const SendInput = () => {
     return (
         <form
             onSubmit={onSubmitHandler}
-            className="px-2 md:px-4 py-2 border-t border-zinc-700 bg-[#111827]"
+            className="px-2 md:px-4 py-2 border-t border-zinc-700"
         >
             <div className="relative w-full">
 
                 {showEmojiPicker && (
                     <div
                         ref={pickerRef}
-                        className="absolute bottom-14 left-0 z-50 scale-[0.85] md:scale-100 origin-bottom-left"
+                        className="absolute bottom-14 left-0 z-50 scale-75 md:scale-100 origin-bottom-left"
                     >
                         <EmojiPicker
                             onEmojiClick={onEmojiClick}
@@ -100,12 +100,12 @@ const SendInput = () => {
                     onChange={(e) => setMessage(e.target.value)}
                     type="text"
                     placeholder="Type a message..."
-                    className="w-full rounded-full border border-zinc-600 bg-gray-700 text-white py-3 pl-11 pr-12 text-sm focus:outline-none focus:border-blue-500"
+                    className="w-full border text-sm rounded-full py-3 pl-11 pr-12 border-zinc-500 bg-gray-600 text-white focus:outline-none"
                 />
 
                 <button
                     type="submit"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-blue-400 hover:text-blue-500"
+                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-white hover:text-blue-400"
                 >
                     <IoSend size={22} />
                 </button>
