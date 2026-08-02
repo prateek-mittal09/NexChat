@@ -21,7 +21,10 @@ const corsOption={
     credentials:true
 };
 app.use(cors({
-    origin: true,
+    origin: [
+        "http://localhost:3000",
+        "https://eclectic-lebkuchen-95af95.netlify.app"
+    ],
     credentials: true
 }));
 
