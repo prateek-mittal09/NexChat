@@ -1,27 +1,28 @@
-import React from 'react'
-import OtherUser from './OtherUser';
-import useGetOtherUsers from '../hooks/useGetOtherUsers';
-import {useSelector} from "react-redux";
-
+import React from "react";
+import OtherUser from "./OtherUser";
+import useGetOtherUsers from "../hooks/useGetOtherUsers";
+import { useSelector } from "react-redux";
 
 const OtherUsers = () => {
-    // my custom hook
     useGetOtherUsers();
-    const {otherUsers} = useSelector(store=>store.user);
-    if (!otherUsers) return; // early return in react
-     
-    return (
-        <div className='overflow-auto flex-1'>
-            {
-                otherUsers?.map((user)=>{
-                    return (
-                        <OtherUser key={user._id} user={user}/>
-                    )
-                })
-            }
-            
-        </div>
-    )
-}
 
-export default OtherUsers
+    const { otherUsers } = useSelector((store) => store.user);
+
+    if (!otherUsers || otherUsers.length === 0) {
+        return (
+            <div className="flex items-center justify-center h-full text-gray-400 text-sm">
+                No users found
+            </div>
+        );
+    }
+
+    return (
+        <div className="flex-1 overflow-y-auto pr-1">
+            {otherUsers.map((user) => (
+                <OtherUser key={user._id} user={user} />
+            ))}
+        </div>
+    );
+};
+
+export default OtherUsers;

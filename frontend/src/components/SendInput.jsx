@@ -59,7 +59,7 @@ const SendInput = () => {
                 }
             );
 
-            dispatch(setMessages([...messages, res?.data?.newMessage]));
+            dispatch(setMessages([...(messages || []), res.data.newMessage]));
             setMessage("");
         } catch (error) {
             console.log(error);
@@ -67,20 +67,21 @@ const SendInput = () => {
     };
 
     return (
-        <form onSubmit={onSubmitHandler} className="px-4 my-3">
-            <div className="w-full relative">
+        <form
+            onSubmit={onSubmitHandler}
+            className="px-2 md:px-4 py-2 border-t border-zinc-700 bg-[#111827]"
+        >
+            <div className="relative w-full">
 
                 {showEmojiPicker && (
                     <div
                         ref={pickerRef}
-                        className="absolute bottom-16 left-0 z-50"
+                        className="absolute bottom-14 left-0 z-50 scale-[0.85] md:scale-100 origin-bottom-left"
                     >
                         <EmojiPicker
                             onEmojiClick={onEmojiClick}
                             theme="dark"
-                            lazyLoadEmojis={true}
-                            searchDisabled={false}
-                            skinTonesDisabled={false}
+                            lazyLoadEmojis
                         />
                     </div>
                 )}
@@ -89,7 +90,7 @@ const SendInput = () => {
                     ref={emojiButtonRef}
                     type="button"
                     onClick={() => setShowEmojiPicker((prev) => !prev)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-xl text-gray-300 hover:text-yellow-400 transition"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-xl text-gray-300 hover:text-yellow-400"
                 >
                     <BsEmojiSmile />
                 </button>
@@ -98,16 +99,17 @@ const SendInput = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     type="text"
-                    placeholder="Send a message..."
-                    className="border text-sm rounded-lg block w-full p-3 pl-12 pr-12 border-zinc-500 bg-gray-600 text-white"
+                    placeholder="Type a message..."
+                    className="w-full rounded-full border border-zinc-600 bg-gray-700 text-white py-3 pl-11 pr-12 text-sm focus:outline-none focus:border-blue-500"
                 />
 
                 <button
                     type="submit"
-                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-white hover:text-blue-400 transition"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-blue-400 hover:text-blue-500"
                 >
                     <IoSend size={22} />
                 </button>
+
             </div>
         </form>
     );
