@@ -10,7 +10,7 @@ import { app,server } from "./socket/socket.js";
 dotenv.config({});
 
  
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8000;
 
 // middleware
 app.use(express.urlencoded({extended:true}));
@@ -20,7 +20,10 @@ const corsOption={
     origin:'http://localhost:3000',
     credentials:true
 };
-app.use(cors(corsOption)); 
+app.use(cors({
+    origin: true,
+    credentials: true
+}));
 
 
 // routes
